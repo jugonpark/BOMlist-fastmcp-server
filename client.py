@@ -7,14 +7,13 @@ from openai import OpenAI
 from fastmcp import Client
 
 MCP_URL = "https://bomlist.fastmcp.app/mcp"
-
+KEY =  "fmcp_Rq-W5-yNVNoHKOvH4xG3jEJztIJgolUqfcysLU0std8"
 
 # =========================================================
 # 1. NVIDIA Qwen 연결
 # =========================================================
 
 NVIDIA_API_KEY = os.getenv("NVIDIA_API_KEY")
-
 if not NVIDIA_API_KEY:
     NVIDIA_API_KEY = getpass.getpass(
         "NVIDIA API Key를 입력하세요: "
@@ -124,7 +123,7 @@ async def run_agent(
     필요한 MCP Tool을 선택하여 실행한다.
     """
 
-    async with Client(MCP_URL) as client:
+    async with Client(MCP_URL, auth= KEY) as client:
 
         # MCP 서버에 등록된 Tool 목록
         mcp_tools = await client.list_tools()
