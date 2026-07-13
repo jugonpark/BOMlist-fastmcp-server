@@ -6,7 +6,7 @@ import asyncio
 from openai import OpenAI
 from fastmcp import Client
 
-from server import mcp
+MCP_URL = "https://bomlist.fastmcp.app/mcp"
 
 
 # =========================================================
@@ -124,7 +124,7 @@ async def run_agent(
     필요한 MCP Tool을 선택하여 실행한다.
     """
 
-    async with Client(mcp) as client:
+    async with Client(MCP_URL) as client:
 
         # MCP 서버에 등록된 Tool 목록
         mcp_tools = await client.list_tools()
